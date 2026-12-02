@@ -167,11 +167,11 @@
                 const cantidadRedondeada = Math.ceil(cantidad) / 10000;
                 
                 // Mostrar resultado
-                document.getElementById('resultadoTexto').textContent = `Tu cantidad es: ${cantidadRedondeada.toFixed(4)}`;
+                document.getElementById('resultadoTexto').textContent = `Tu cantidad es: ${cantidadRedondeada.toFixed(2)}`;
                 
                 // Llenar tabla
                 document.getElementById('desc').textContent = depositoSeleccionado.descripcion;
-                document.getElementById('cant').textContent = cantidadRedondeada.toFixed(4);
+                document.getElementById('cant').textContent = cantidadRedondeada.toFixed(2);
                 document.getElementById('pu').textContent = depositoSeleccionado.monto.toLocaleString('es-AR', { style: 'currency', currency: 'ARS' });
                 const total = cantidadRedondeada * depositoSeleccionado.monto;
                 document.getElementById('total').textContent = total.toLocaleString('es-AR', { style: 'currency', currency: 'ARS' });
