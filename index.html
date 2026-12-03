@@ -162,18 +162,23 @@
             if (selectValue && montoIngresado > 0) {
                 const depositoSeleccionado = depositos[selectValue];
                 
-                // Calcular cantidad: división, luego redondear hacia arriba en el 4to decimal
-                const cantidad = (montoIngresado / depositoSeleccionado.monto) * 10000;
-                const cantidadRedondeada = Math.ceil(cantidad) / 10000;
+                // División ajustada para evitar residuos de coma flotante (ej: 3.2200000000000006)
+                const divisionExacta = Number((montoIngresado / depositoSeleccionado.monto).toFixed(2));
+
+                // Redondeo hacia arriba directamente a 2 decimales (en centésimos)
+                const cantidad = Math.ceil(divisionExacta * 100) / 100;
+
+                // Cálculo del total trabajando en centavos para evitar decimales basura al multiplicar
+                const precioUnitario = depositoSeleccionado.monto;
+                const total = (Math.round(cantidad * 100) * precioUnitario) / 100;
                 
                 // Mostrar resultado
-                document.getElementById('resultadoTexto').textContent = `Tu cantidad es: ${cantidadRedondeada.toFixed(2)}`;
+                document.getElementById('resultadoTexto').textContent = `Tu cantidad es: ${cantidad.toFixed(2)}`;
                 
                 // Llenar tabla
                 document.getElementById('desc').textContent = depositoSeleccionado.descripcion;
-                document.getElementById('cant').textContent = cantidadRedondeada.toFixed(2);
-                document.getElementById('pu').textContent = depositoSeleccionado.monto.toLocaleString('es-AR', { style: 'currency', currency: 'ARS' });
-                const total = cantidadRedondeada * depositoSeleccionado.monto;
+                document.getElementById('cant').textContent = cantidad.toFixed(2);
+                document.getElementById('pu').textContent = precioUnitario.toLocaleString('es-AR', { style: 'currency', currency: 'ARS' });
                 document.getElementById('total').textContent = total.toLocaleString('es-AR', { style: 'currency', currency: 'ARS' });
                 
                 // Mostrar resultado y tabla
